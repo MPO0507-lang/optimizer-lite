@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "br.modpack.optimizerlite.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["NaturalSpawnerMixin"],
+  "injectors": { "defaultRequire": 0 }
+}
