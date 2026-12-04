@@ -14,7 +14,11 @@ public class OptimizerLite {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public OptimizerLite(IEventBus modEventBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.COMMON, Cfg.COMMON_SPEC);
+        // Em 26.3 o tipo COMMON foi renomeado para LOCAL; procura por nome para funcionar nas duas versoes.
+        ModConfig.Type localType;
+        try { localType = ModConfig.Type.valueOf("LOCAL"); }
+        catch (IllegalArgumentException e) { localType = ModConfig.Type.valueOf("COMMON"); }
+        container.registerConfig(localType, Cfg.COMMON_SPEC);
         LOGGER.info("Optimizer Lite {} carregado (sem mixins; seguro com chunk loaders).", "2.0.0");
     }
 }
