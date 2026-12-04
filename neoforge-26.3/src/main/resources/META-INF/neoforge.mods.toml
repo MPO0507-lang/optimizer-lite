@@ -16,7 +16,7 @@ Sem mixins; nunca mexe em chunks, tickets ou ticking - compativel com chunk load
 [[dependencies.optimizerlite]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3.0,)"
+versionRange = "[26.3.0.37-beta,)"
 ordering = "NONE"
 side = "BOTH"
 
