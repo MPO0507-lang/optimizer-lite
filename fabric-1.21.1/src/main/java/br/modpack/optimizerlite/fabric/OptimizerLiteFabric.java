@@ -21,6 +21,6 @@ public class OptimizerLiteFabric implements ModInitializer {
             if (entity instanceof ItemEntity item && Cfg.itemMerge()) ItemMerger.enqueue(item);
         });
         ServerTickEvents.END_SERVER_TICK.register(server -> ItemMerger.tick());
-        LOGGER.info("Optimizer Lite {} carregado (spawn limiter via mixin com protecao contra falha).", "2.1.0");
+        LOGGER.info("Optimizer Lite {} carregado (spawn limiter via mixin com protecao contra falha).", "2.2.0");
     }
 }

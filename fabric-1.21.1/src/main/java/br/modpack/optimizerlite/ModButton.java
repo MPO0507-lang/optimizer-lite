@@ -1,6 +1,5 @@
 package br.modpack.optimizerlite;
 
-import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
@@ -17,11 +16,10 @@ public final class ModButton {
     public static Button create(Screen screen) {
         if (!(screen instanceof TitleScreen) && !(screen instanceof PauseScreen)) return null;
         System.out.println("[OptimizerLite] botao OL criado para " + screen.getClass().getSimpleName());
-        boolean pt = "pt".equals(Locale.getDefault().getLanguage());
         return Button.builder(Component.literal("OL").withStyle(ChatFormatting.GOLD),
                         btn -> Nav.open(new OptimizerLiteScreen(screen)))
                 .bounds(6, 6, 20, 20)
-                .tooltip(Tooltip.create(Component.literal(pt ? "Optimizer Lite - Configuracoes" : "Optimizer Lite - Settings")))
+                .tooltip(Tooltip.create(Component.translatable("optimizerlite.button.tooltip")))
                 .build();
     }
 }
