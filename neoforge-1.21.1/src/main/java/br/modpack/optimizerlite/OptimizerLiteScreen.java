@@ -41,8 +41,7 @@ public class OptimizerLiteScreen extends Screen {
         int totalH = 18 + 12 + 44 + 6 + 12 + 44 + 6 + 24 + 6 + 20;
         int y = Math.max(4, (this.height - totalH) / 2);
 
-        this.addRenderableWidget(new StringWidget(cx - 100, y, 200, 12,
-                Component.literal("Optimizer Lite").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), this.font).alignCenter());
+        label(cx, y, Component.literal("Optimizer Lite").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
         y += 18;
 
         // ---------------- Servidor / Mundo
@@ -96,13 +95,11 @@ public class OptimizerLiteScreen extends Screen {
         y += 22 + 6;
 
         // ---------------- notas
-        this.addRenderableWidget(new StringWidget(cx - 150, y, 300, 10,
-                Component.literal(t("Opcoes de servidor valem para o mundo local (singleplayer/LAN).",
-                        "Server options apply to your local world (singleplayer/LAN).")).withStyle(ChatFormatting.GRAY), this.font).alignCenter());
+        label(cx, y, Component.literal(t("Opcoes de servidor valem para o mundo local (singleplayer/LAN).",
+                        "Server options apply to your local world (singleplayer/LAN).")).withStyle(ChatFormatting.GRAY));
         y += 11;
-        this.addRenderableWidget(new StringWidget(cx - 150, y, 300, 10,
-                Component.literal(t("Em servidor dedicado, edite config/optimizerlite.json no servidor.",
-                        "On a dedicated server, edit config/optimizerlite.json on the server.")).withStyle(ChatFormatting.GRAY), this.font).alignCenter());
+        label(cx, y, Component.literal(t("Em servidor dedicado, edite config/optimizerlite.json no servidor.",
+                        "On a dedicated server, edit config/optimizerlite.json on the server.")).withStyle(ChatFormatting.GRAY));
         y += 13;
 
         // ---------------- rodape
@@ -118,13 +115,18 @@ public class OptimizerLiteScreen extends Screen {
     @Override
     public void onClose() {
         Cfg.save();
-        this.minecraft.setScreen(this.parent);
+        Nav.open(this.parent);
     }
 
     // ------------------------------------------------------------ helpers
+
+    /** Texto centralizado: no 26.x o StringWidget perdeu o metodo de alinhamento, entao medimos a largura. */
+    private void label(int cx, int y, Component c) {
+        int w = this.font.width(c);
+        this.addRenderableWidget(new StringWidget(cx - w / 2, y, w, 10, c, this.font));
+    }
     private void header(int cx, int y, String text, ChatFormatting color) {
-        this.addRenderableWidget(new StringWidget(cx - 100, y, 200, 10,
-                Component.literal(text).withStyle(color, ChatFormatting.BOLD), this.font).alignCenter());
+        label(cx, y, Component.literal(text).withStyle(color, ChatFormatting.BOLD));
     }
 
     private void option(int x, int y, int w, String name, String tip, Supplier<Component> value, Runnable onClick) {

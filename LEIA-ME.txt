@@ -20,7 +20,6 @@ CONFIG (criada na 1a abertura): config/optimizerlite.json  (igual nos 4 builds)
 
 TELA DE CONFIG NO JOGO: botao 'OL' no canto superior esquerdo do menu inicial e da tela de pause.
 
-VARIANTES "modconfig" (NeoForge): neoforge-1.21.1-modconfig e neoforge-26.3-modconfig
- Usam o sistema de config do NeoForge (as opcoes aparecem em Configured, MezzConfig etc.).
- Instale SO UM jar por versao: o normal (arquivo JSON, mais seguro) OU o modconfig.
- Se o modconfig der crash ao abrir ("Config loading"), volte para o jar normal.
+COMPLEMENTO DE CONFIG DO NEOFORGE (opcional): neoforge-1.21.1-config e neoforge-26.3-config
+ Mod separado que depende do Optimizer Lite e mostra as opcoes nos mods de configuracao.
+ Instale JUNTO com o jar principal do NeoForge da mesma versao. Se der crash, remova so este jar.
