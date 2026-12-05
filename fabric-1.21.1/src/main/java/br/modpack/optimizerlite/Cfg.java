@@ -10,15 +10,20 @@ import java.util.List;
 import java.util.Set;
 import net.fabricmc.loader.api.FabricLoader;
 
-/** Config unica em config/optimizerlite.json (chaves "client*" so valem no cliente). */
+/**
+ * Config em arquivo simples config/optimizerlite.json (nao usa o sistema de config do NeoForge).
+ * Recarrega sozinha em ate ~5 s quando o arquivo e salvo (da para editar com o jogo aberto).
+ * Chaves "client*" so valem no cliente.
+ */
 public final class Cfg {
     private Cfg() {}
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
     private static final class Data {
-        String _ajuda = "spawnLimiterXxx: 0 desliga. clientProfile: OFF | BALANCED | PERFORMANCE. "
-                + "obsAutoCap limita o FPS so enquanto o OBS estiver aberto. blockedEntities ex.: [\"minecraft:bat\"].";
+        String _ajuda = "Valores 0 desligam o recurso. clientProfile: OFF | BALANCED | PERFORMANCE. "
+                + "clientObsAutoCap limita o FPS so enquanto o OBS estiver aberto. "
+                + "blockedEntities ex.: [\"minecraft:bat\"]. O arquivo recarrega sozinho ao salvar.";
         int spawnMonsterCap = 24;
         int spawnCreatureCap = 20;
         int spawnCheckRadius = 32;
@@ -31,22 +36,54 @@ public final class Cfg {
         int clientFpsCapAlways = 0;
     }
 
-    private static Data d = new Data();
-    private static Set<String> blocked = new HashSet<>();
+    private static volatile Data d = new Data();
+    private static volatile Set<String> blocked = new HashSet<>();
+    private static Path file;
+    private static long lastModified = 0;
+    private static long lastCheck = 0;
 
-    public static void load() {
-        Path file = FabricLoader.getInstance().getConfigDir().resolve("optimizerlite.json");
+    public static synchronized void load() {
         try {
-            if (Files.exists(file)) {
-                Data read = GSON.fromJson(Files.readString(file), Data.class);
-                if (read != null) d = read;
-            }
-            if (d.blockedEntities == null) d.blockedEntities = new ArrayList<>();
-            Files.writeString(file, GSON.toJson(d));   // regrava para completar chaves novas
-        } catch (Exception e) {
+            Path dir = FabricLoader.getInstance().getConfigDir();
+            Files.createDirectories(dir);
+            file = dir.resolve("optimizerlite.json");
+            readFile();
+            writeFile();   // completa chaves novas
+        } catch (Throwable e) {
             System.err.println("[OptimizerLite] Nao consegui ler/gravar a config; usando padroes: " + e);
         }
         blocked = new HashSet<>(d.blockedEntities);
+    }
+
+    /** Chamar com frequencia (barato): so olha o arquivo a cada 5 s. */
+    public static void poll() {
+        long now = System.currentTimeMillis();
+        if (now - lastCheck < 5000 || file == null) return;
+        lastCheck = now;
+        try {
+            if (Files.exists(file) && Files.getLastModifiedTime(file).toMillis() != lastModified) {
+                synchronized (Cfg.class) {
+                    readFile();
+                    blocked = new HashSet<>(d.blockedEntities);
+                }
+            }
+        } catch (Throwable ignored) {
+            // arquivo salvo pela metade / JSON invalido: mantem os valores atuais
+        }
+    }
+
+    private static void readFile() throws Exception {
+        if (Files.exists(file)) {
+            Data read = GSON.fromJson(Files.readString(file), Data.class);
+            if (read != null) d = read;
+            if (d.blockedEntities == null) d.blockedEntities = new ArrayList<>();
+            lastModified = Files.getLastModifiedTime(file).toMillis();
+        }
+    }
+
+    private static void writeFile() throws Exception {
+        Files.writeString(file, GSON.toJson(d));
+        lastModified = Files.getLastModifiedTime(file).toMillis();
     }
 
     public static int monsterCap() { return d.spawnMonsterCap; }

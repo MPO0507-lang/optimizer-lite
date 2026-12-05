@@ -16,6 +16,7 @@ public final class ClientTuner {
     private ClientTuner() {}
 
     public static void tick() {
+        Cfg.poll();
         if (++counter < 10) return;       // checa meio segundo sim, meio nao: 2x por segundo
         counter = 0;
 

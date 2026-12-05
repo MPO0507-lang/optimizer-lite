@@ -15,6 +15,5 @@ SE UM BUILD FALHAR (nao pude compilar aqui; builds sao independentes, os outros 
  Fabric 1.21.1:  idem em fabric-1.21.1/gradle.properties.
  Erro de compilacao em classe/metodo do Minecraft: me mande o log completo.
 
-CONFIGS (criadas na 1a abertura, pasta config/)
- NeoForge: optimizerlite-common.toml e optimizerlite-client.toml
- Fabric:   optimizerlite.json
+CONFIG (criada na 1a abertura): config/optimizerlite.json  (igual nos 4 builds)
+ Recarrega sozinha ~5 s depois de salvar; da para editar com o jogo aberto.

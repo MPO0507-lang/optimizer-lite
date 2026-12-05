@@ -29,6 +29,7 @@ public final class ItemMerger {
     /** Chamar uma vez por tick do servidor. */
     public static void tick() {
         tick++;
+        Cfg.poll();
         if (!Cfg.itemMerge()) { QUEUE.clear(); return; }
         int budget = BUDGET;
         while (budget-- > 0) {
