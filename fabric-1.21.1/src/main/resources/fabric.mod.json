@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "optimizerlite",
+  "version": "${version}",
+  "name": "Optimizer Lite",
+  "description": "Otimizacao leve para cliente e servidor: limite local de spawn natural, juncao de itens soltos (sem apagar nada) e ajustes de video com modo OBS automatico.",
+  "authors": ["Optimizer Lite"],
+  "license": "MIT",
+  "icon": "assets/optimizerlite/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["br.modpack.optimizerlite.fabric.OptimizerLiteFabric"],
+    "client": ["br.modpack.optimizerlite.fabric.OptimizerLiteFabricClient"]
+  },
+  "mixins": ["optimizerlite.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

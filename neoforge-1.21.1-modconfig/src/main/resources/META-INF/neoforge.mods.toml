@@ -1,0 +1,28 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "optimizerlite"
+version = "2.1.0"
+displayName = "Optimizer Lite"
+logoFile = "logo.png"
+description = '''
+Otimizacao leve e segura para cliente e servidor: limite local de spawn natural,
+juncao de itens soltos (sem apagar nada) e ajustes de video com modo OBS automatico.
+Sem mixins; nunca mexe em chunks, tickets ou ticking - compativel com chunk loaders.
+'''
+
+[[dependencies.optimizerlite]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.optimizerlite]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
