@@ -4,7 +4,7 @@ license = "MIT"
 
 [[mods]]
 modId = "optimizerlite"
-version = "2.1.0"
+version = "2.1.1"
 displayName = "Optimizer Lite"
 logoFile = "logo.png"
 description = '''
@@ -24,5 +24,12 @@ side = "BOTH"
 modId = "minecraft"
 type = "required"
 versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.optimizerlite]]
+modId = "optimizerlite_config"
+type = "required"
+versionRange = "[2.1.0,)"
 ordering = "NONE"
 side = "BOTH"

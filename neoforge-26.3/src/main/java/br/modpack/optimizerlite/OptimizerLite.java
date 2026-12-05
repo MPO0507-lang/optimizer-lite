@@ -14,6 +14,6 @@ public class OptimizerLite {
 
     public OptimizerLite(IEventBus modEventBus, ModContainer container) {
         Cfg.load();
-        LOGGER.info("Optimizer Lite {} carregado (sem mixins; seguro com chunk loaders).", "2.1.0");
+        LOGGER.info("Optimizer Lite {} carregado (sem mixins; seguro com chunk loaders).", "2.1.1");
     }
 }
