@@ -9,6 +9,7 @@ import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 
 /**
  * Tela de configuracao do Optimizer Lite. Usa so widgets padrao do Minecraft (visual nativo).
@@ -30,7 +31,7 @@ public class OptimizerLiteScreen extends Screen {
         this.parent = parent;
     }
 
-    private static Component tr(String key, Object... args) {
+    private static MutableComponent tr(String key, Object... args) {
         return Component.translatable("optimizerlite." + key, args);
     }
 
